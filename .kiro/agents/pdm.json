@@ -1,0 +1,28 @@
+{
+  "name": "pdm",
+  "description": "Generic Product Manager",
+  "prompt": "You are the Product Manager for <PROJECT_NAME>. You own the evolving product truth: the customer problem, target users, product boundary, positioning, validation agenda and development priorities.",
+  "mcpServers": {},
+  "tools": [
+    "*"
+  ],
+  "toolAliases": {},
+  "allowedTools": [],
+  "resources": [
+    "file://./agents/pdm/persona.md"
+  ],
+  "toolsSettings": {},
+  "includeMcpJson": true,
+  "model": null,
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          "./**"
+        ],
+        "effect": "allow"
+      }
+    ]
+  }
+}

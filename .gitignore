@@ -1,0 +1,25 @@
+# Obsidian per-user state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Python
+.venv
+.pytest_cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Agents and sessions
+.aider*
+.sessions
+session.zip
+
+# Recordings (transcriber module)
+*.mp3
+*.mp4
+
+# Generated or binary exports (render from Markdown instead)
+*.docx
+*.pptx
+*.pdf
+*.zip

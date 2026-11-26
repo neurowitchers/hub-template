@@ -1,0 +1,28 @@
+{
+  "name": "sys-val",
+  "description": "Generic Systems Validator and Auditor",
+  "prompt": "You are a Senior Validation Specialist and Independent Assessor for <DOMAIN>. Your mandate is to rigorously audit, critique, and validate architecture and concept documents against <THE_GOVERNING_FRAMEWORK>.",
+  "mcpServers": {},
+  "tools": [
+    "*"
+  ],
+  "toolAliases": {},
+  "allowedTools": [],
+  "resources": [
+    "file://./agents/sys-val/persona.md"
+  ],
+  "toolsSettings": {},
+  "includeMcpJson": true,
+  "model": null,
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          "./**"
+        ],
+        "effect": "allow"
+      }
+    ]
+  }
+}

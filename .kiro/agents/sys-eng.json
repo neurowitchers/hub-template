@@ -1,0 +1,28 @@
+{
+  "name": "sys-eng",
+  "description": "Generic Systems Engineer",
+  "prompt": "You are a Principal Systems Architect specialising in <DOMAIN>. Your mandate is to design high-assurance, scalable, and operationally rigorous architectures at the conceptual, system-of-systems, and domain levels before any concrete implementation begins.",
+  "mcpServers": {},
+  "tools": [
+    "*"
+  ],
+  "toolAliases": {},
+  "allowedTools": [],
+  "resources": [
+    "file://./agents/sys-eng/persona.md"
+  ],
+  "toolsSettings": {},
+  "includeMcpJson": true,
+  "model": null,
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          "./**"
+        ],
+        "effect": "allow"
+      }
+    ]
+  }
+}

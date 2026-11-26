@@ -1,0 +1,75 @@
+# Transcriber host config.
+#
+# Engine: https://github.com/neurowitchers/transcriber (git-ref dependency in
+# pyproject.toml). Run from the repository root with `uv run transcriber`.
+#
+# Contains NO secrets: every credential is referenced by environment-variable
+# NAME only and resolved at use time. Rename the variables to suit your project.
+#   TRANSCRIBER_OPENROUTER_KEY  OpenRouter API key (transcription + slides + summary)
+#   NOTION_API_KEY              Notion integration token (only if publishing to Notion)
+#   TELEGRAM_BOT_TOKEN          Telegram bot token (only if disseminating via Telegram)
+#
+# Data egress: every run uploads the recording's audio to the OpenRouter
+# speech-to-text API; slides upload slide imagery; the summary stage sends the
+# transcript to the summary model and to any enabled publishing target.
+# Enable only what the project is allowed to send out.
+
+recordings_dir: ./recordings
+
+# Keep intermediates (transcript, slides, per-stage work dirs) while setting up.
+# Set to false to clean up after successful runs.
+debug: true
+
+stages:
+  slides:
+    enabled: true
+    backend: openrouter   # the only slides backend
+  s3_sync: false
+
+transcribe:
+  model_id: microsoft/mai-transcribe-2   # OpenRouter speech-to-text slug
+  diarize: true
+  segment_seconds: 480
+  overlap_seconds: 5
+
+summary:
+  language: en            # or `original` to keep the meeting language
+  sections:
+    - Decisions
+    - Action Items
+    - Plans
+    - Identified Risks
+  backend: agno           # the only summarize backend
+
+agent:
+  output_file: "{basename}.md"
+
+openrouter:
+  api_key_env: TRANSCRIBER_OPENROUTER_KEY   # env-var NAME only
+  slides_model: google/gemini-2.5-flash
+  summary_model: google/gemini-2.5-pro
+
+# The summarize step is a networked multi-call task; give it generous headroom.
+timeouts:
+  summarize: 1800
+
+# Optional: publish the summary as a Notion subpage. The integration behind the
+# token must be shared with the parent page (page > ... > Connections).
+notion:
+  server: notion
+  parent_page_id: "<NOTION_PARENT_PAGE_ID>"   # full URL or page id
+  insert: subpage
+  token_env: NOTION_API_KEY                   # required for the agno backend
+
+# Optional: Telegram dissemination. Disabled by default; the bot token is not
+# required while disabled.
+telegram:
+  enabled: false
+  bot_token_env: TELEGRAM_BOT_TOKEN
+  default_chat_id: "<TELEGRAM_CHAT_ID>"
+  # Topic routing: one digest per topic is sent to its chat; the default chat
+  # receives only content not assigned to a topic.
+  routing: {}
+  #  "<TOPIC>": "<TELEGRAM_CHAT_ID>"
+  # topic_descriptions:
+  #  "<TOPIC>": "<one-line scope of the topic, used to steer routing>"
